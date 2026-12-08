@@ -1,6 +1,7 @@
 package com.interviewer.resume.controller;
 
 import com.interviewer.common.response.ApiResponse;
+import com.interviewer.resume.dto.AtsReportResponse;
 import com.interviewer.resume.dto.ResumeResponse;
 import com.interviewer.resume.service.ResumeService;
 import com.interviewer.security.SecurityUser;
@@ -8,6 +9,7 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -38,5 +40,18 @@ public class ResumeController {
     public ResponseEntity<ApiResponse<ResumeResponse>> getActiveResume(
             @AuthenticationPrincipal SecurityUser currentUser) {
         return ResponseEntity.ok(ApiResponse.ok(resumeService.getActiveResume(currentUser.getId())));
+    }
+
+    @PostMapping("/ats")
+    public ResponseEntity<ApiResponse<AtsReportResponse>> analyzeAts(
+            @AuthenticationPrincipal SecurityUser currentUser) {
+        AtsReportResponse report = resumeService.analyzeAts(currentUser.getId());
+        return ResponseEntity.ok(ApiResponse.ok(report, "ATS analysis completed"));
+    }
+
+    @GetMapping("/ats")
+    public ResponseEntity<ApiResponse<AtsReportResponse>> getAtsReport(
+            @AuthenticationPrincipal SecurityUser currentUser) {
+        return ResponseEntity.ok(ApiResponse.ok(resumeService.getAtsReport(currentUser.getId())));
     }
 }
