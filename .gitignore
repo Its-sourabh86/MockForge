@@ -1,0 +1,19 @@
+# Environment & secrets
+.env
+*.local
+application-local.yml
+application-dev.yml
+src/main/resources/application-local.yml
+src/main/resources/application-dev.yml
+
+# Java / Maven
+target/
+*.jar
+*.war
+
+# IDE & OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
