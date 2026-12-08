@@ -3,8 +3,11 @@ spring:
     name: ai-interviewer-backend
   profiles:
     active: ${SPRING_PROFILES_ACTIVE:dev}
-  config:
-    import: optional:classpath:application-local.yml
+
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 2MB
 
   jpa:
     open-in-view: false

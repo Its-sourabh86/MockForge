@@ -18,6 +18,17 @@ app:
   frontend-url: ${FRONTEND_URL}
   phone:
     provider: ${PHONE_PROVIDER:sms}
+  storage:
+    endpoint: ${S3_ENDPOINT}
+    bucket: ${S3_BUCKET}
+    access-key: ${S3_ACCESS_KEY}
+    secret-key: ${S3_SECRET_KEY}
+    region: ${S3_REGION:auto}
+    auto-create-bucket: false
+  llm:
+    gemini-api-key: ${GEMINI_API_KEY}
+    gemini-model: ${GEMINI_MODEL:gemini-2.5-flash}
+    gemini-base-url: ${GEMINI_BASE_URL:https://generativelanguage.googleapis.com}
   jwt:
     secret: ${JWT_SECRET}
     expiration-days: 7
