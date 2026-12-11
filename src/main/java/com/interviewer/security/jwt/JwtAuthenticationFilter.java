@@ -45,7 +45,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             HttpServletResponse response,
             FilterChain filterChain
     ) throws ServletException, IOException {
-        if (SecurityContextHolder.getContext().getAuthentication() == null) {
+        var existingAuth = SecurityContextHolder.getContext().getAuthentication();
+        if (existingAuth == null || !(existingAuth.getPrincipal() instanceof SecurityUser)) {
             extractToken(request)
                     .flatMap(jwtService::parseUserId)
                     .ifPresent(userId -> authenticateUser(userId, request));
