@@ -29,6 +29,20 @@ app:
     gemini-api-key: ${GEMINI_API_KEY}
     gemini-model: ${GEMINI_MODEL:gemini-3.5-flash-lite}
     gemini-base-url: ${GEMINI_BASE_URL:https://generativelanguage.googleapis.com}
+  judge0:
+    base-url: ${JUDGE0_URL}
+    api-key: ${JUDGE0_API_KEY:}
+    cpu-time-limit: 5.0
+    memory-limit-kb: 262144
+  room:
+    max-active-rooms: ${MAX_ACTIVE_ROOMS:10}
+    turn-ttl-seconds: ${ROOM_TURN_TTL_SECONDS:45}
+    active-ttl-seconds: ${ROOM_ACTIVE_TTL_SECONDS:1800}
+  livekit:
+    url: ${LIVEKIT_URL}
+    api-key: ${LIVEKIT_API_KEY}
+    api-secret: ${LIVEKIT_API_SECRET}
+    token-ttl-seconds: ${LIVEKIT_TOKEN_TTL_SECONDS:3600}
   jwt:
     secret: ${JWT_SECRET}
     expiration-days: 7
