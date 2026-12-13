@@ -78,7 +78,7 @@ public class OAuth2LoginSuccessHandler extends SimpleUrlAuthenticationSuccessHan
         ResponseCookie cookie = authService.buildAuthCookie(user);
         response.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
 
-        String targetUrl = frontendUrl + (user.isSignedUp() ? "/#/home" : "/#/onboarding");
+        String targetUrl = frontendUrl + (user.isSignedUp() ? "/home" : "/onboarding");
         log.info("OAuth2 login success: provider={}, userId={}, redirecting to {}", provider, user.getId(), targetUrl);
         getRedirectStrategy().sendRedirect(request, response, targetUrl);
     }
